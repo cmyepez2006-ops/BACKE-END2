@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Página No Encontrada</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .error-container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+        .error-code {
+            font-size: 120px;
+            font-weight: bold;
+            color: #fa709a;
+            margin: 0;
+            line-height: 1;
+        }
+        .error-title {
+            font-size: 24px;
+            color: #333;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        .error-message {
+            color: #666;
+            font-size: 16px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .error-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        .btn-back {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            border: none;
+            padding: 12px 30px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .btn-back:hover {
+            background: linear-gradient(135deg, #fee140 0%, #fa709a 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 14px;
+            color: #666;
+            border-left: 4px solid #fa709a;
+        }
+        .details strong {
+            color: #333;
+        }
+        .search-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .search-link {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #fa709a;
+            font-size: 14px;
+            border: 1px solid #fa709a;
+            transition: all 0.3s;
+        }
+        .search-link:hover {
+            background: #fa709a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">🔍</div>
+        <p class="error-code">404</p>
+        <h1 class="error-title">Página No Encontrada</h1>
+        <p class="error-message">
+            Lo sentimos, la página que buscas no existe.
+        </p>
+        
+        <div class="details">
+            <strong>¿Qué pasó?</strong>
+            <p>
+                La URL que solicitaste no existe en el servidor:
+            </p>
+            <ul style="margin-bottom: 0; padding-left: 20px;">
+                <li>Puede que la página haya sido eliminada</li>
+                <li>La URL está escrita incorrectamente</li>
+                <li>El recurso ha sido movido a otra ubicación</li>
+                <li>El usuario o registro no existe</li>
+            </ul>
+        </div>
+
+        <div class="details">
+            <strong>¿Qué puedes hacer?</strong>
+            <ul style="margin-bottom: 0; padding-left: 20px;">
+                <li>Verifica que la URL sea correcta</li>
+                <li>Utiliza el menú de navegación principal</li>
+                <li>Intenta una búsqueda</li>
+                <li>Vuelve a la página anterior</li>
+            </ul>
+        </div>
+
+        <div class="search-links">
+            <a href="/gestion/clientes/" class="search-link">👥 Clientes</a>
+            <a href="/gestion/productos/" class="search-link">📦 Productos</a>
+            <a href="/gestion/ordenes/" class="search-link">📋 Órdenes</a>
+            <a href="/api/" class="search-link">🔌 API</a>
+        </div>
+
+        <a href="/" class="btn btn-back btn-lg" style="color: white; text-decoration: none;">
+            ← Volver al Inicio
+        </a>
+    </div>
+</body>
+</html>

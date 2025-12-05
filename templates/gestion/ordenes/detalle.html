@@ -1,0 +1,76 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}{{ orden.numero_orden }} - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+    <h1><i class="bi bi-cart"></i> {{ orden.numero_orden }}</h1>
+    <div>
+        <a href="{% url 'editar_orden' orden.pk %}" class="btn btn-warning">Editar</a>
+        <a href="{% url 'listar_ordenes' %}" class="btn btn-secondary">Volver</a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Información General</div>
+            <div class="card-body">
+                <p><strong>Cliente:</strong> {{ orden.cliente.nombre }}</p>
+                <p><strong>Estado:</strong> <span class="badge bg-warning">{{ orden.get_estado_display }}</span></p>
+                <p><strong>Fecha:</strong> {{ orden.fecha_creacion|date:"d/m/Y H:i" }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Totales</div>
+            <div class="card-body">
+                <p><strong>Total:</strong> ${{ orden.total|floatformat:2 }}</p>
+                <p><strong>Impuesto:</strong> ${{ orden.impuesto|floatformat:2 }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Items de la Orden</span>
+        <a href="{% url 'agregar_item_orden' orden.pk %}" class="btn btn-sm btn-primary">
+            <i class="bi bi-plus"></i> Agregar Item
+        </a>
+    </div>
+    {% if items %}
+    <div class="table-responsive">
+        <table class="table table-sm mb-0">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.producto.nombre }}</td>
+                    <td>{{ item.cantidad }}</td>
+                    <td>${{ item.precio_unitario|floatformat:2 }}</td>
+                    <td>${{ item.subtotal|floatformat:2 }}</td>
+                    <td>
+                        <a href="{% url 'eliminar_item_orden' item.pk %}" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="card-body text-muted">No hay items</div>
+    {% endif %}
+</div>
+{% endblock %}

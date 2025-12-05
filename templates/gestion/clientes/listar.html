@@ -1,0 +1,117 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Clientes - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-people"></i> Clientes</h1>
+    <a href="{% url 'crear_cliente' %}" class="btn btn-primary">
+        <i class="bi bi-plus"></i> Nuevo Cliente
+    </a>
+</div>
+
+<!-- Búsqueda y Filtros -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="buscar" class="form-control" placeholder="Buscar por nombre, email..." value="{{ buscar }}">
+            </div>
+            <div class="col-md-4">
+                <select name="tipo" class="form-select">
+                    <option value="">Todos los tipos</option>
+                    <option value="individual" {% if tipo == 'individual' %}selected{% endif %}>Persona Individual</option>
+                    <option value="empresa" {% if tipo == 'empresa' %}selected{% endif %}>Empresa</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-outline-primary w-100">Buscar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Tabla de Clientes -->
+{% if clientes %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Tipo</th>
+                    <th>Teléfono</th>
+                    <th>Cédula/RUC</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                <tr>
+                    <td><strong>{{ cliente.nombre }}</strong></td>
+                    <td>{{ cliente.email }}</td>
+                    <td><span class="badge bg-info">{{ cliente.get_tipo_display }}</span></td>
+                    <td>{{ cliente.telefono }}</td>
+                    <td>{{ cliente.cedula_ruc }}</td>
+                    <td>
+                        {% if cliente.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'detalle_cliente' cliente.pk %}" class="btn btn-sm btn-info" title="Ver">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{% url 'editar_cliente' cliente.pk %}" class="btn btn-sm btn-warning" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'eliminar_cliente' cliente.pk %}" class="btn btn-sm btn-danger" title="Eliminar">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Paginación -->
+{% if clientes.has_other_pages %}
+<nav aria-label="Paginación" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if clientes.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1{% if buscar %}&buscar={{ buscar }}{% endif %}">Primera</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ clientes.previous_page_number }}{% if buscar %}&buscar={{ buscar }}{% endif %}">Anterior</a>
+            </li>
+        {% endif %}
+        
+        <li class="page-item active">
+            <span class="page-link">Página {{ clientes.number }} de {{ clientes.paginator.num_pages }}</span>
+        </li>
+        
+        {% if clientes.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ clientes.next_page_number }}{% if buscar %}&buscar={{ buscar }}{% endif %}">Siguiente</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ clientes.paginator.num_pages }}{% if buscar %}&buscar={{ buscar }}{% endif %}">Última</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% else %}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i> No hay clientes registrados.
+    <a href="{% url 'crear_cliente' %}" class="alert-link">Crear uno</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Confirmar Eliminación - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                Confirmar Eliminación
+            </div>
+            <div class="card-body">
+                <p>¿Eliminar este item de la orden?</p>
+                <p class="text-muted small">
+                    Orden: <strong>{{ orden.numero_orden }}</strong><br>
+                    Producto: <strong>{{ item.producto.nombre }}</strong>
+                </p>
+            </div>
+            <div class="card-footer">
+                <form method="post" class="d-flex gap-2 justify-content-end">
+                    {% csrf_token %}
+                    <a href="{% url 'detalle_orden' orden.pk %}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

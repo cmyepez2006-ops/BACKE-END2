@@ -1,0 +1,79 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Órdenes - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-cart"></i> Órdenes</h1>
+    <a href="{% url 'crear_orden' %}" class="btn btn-primary">
+        <i class="bi bi-plus"></i> Nueva Orden
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="buscar" class="form-control" placeholder="Buscar..." value="{{ buscar }}">
+            </div>
+            <div class="col-md-4">
+                <select name="estado" class="form-select">
+                    <option value="">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="confirmada">Confirmada</option>
+                    <option value="enviada">Enviada</option>
+                    <option value="entregada">Entregada</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-outline-primary w-100">Buscar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if ordenes %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Número</th>
+                    <th>Cliente</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for orden in ordenes %}
+                <tr>
+                    <td><strong>{{ orden.numero_orden }}</strong></td>
+                    <td>{{ orden.cliente.nombre }}</td>
+                    <td><span class="badge bg-warning">{{ orden.get_estado_display }}</span></td>
+                    <td>${{ orden.total|floatformat:2 }}</td>
+                    <td>{{ orden.fecha_creacion|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        <a href="{% url 'detalle_orden' orden.pk %}" class="btn btn-sm btn-info">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{% url 'editar_orden' orden.pk %}" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'eliminar_orden' orden.pk %}" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    No hay órdenes registradas. <a href="{% url 'crear_orden' %}" class="alert-link">Crear una</a>
+</div>
+{% endif %}
+{% endblock %}

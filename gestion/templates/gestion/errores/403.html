@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>403 - Acceso Prohibido</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .error-container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+        .error-code {
+            font-size: 120px;
+            font-weight: bold;
+            color: #f5576c;
+            margin: 0;
+            line-height: 1;
+        }
+        .error-title {
+            font-size: 24px;
+            color: #333;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        .error-message {
+            color: #666;
+            font-size: 16px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .error-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        .btn-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            padding: 12px 30px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .btn-back:hover {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 14px;
+            color: #666;
+            border-left: 4px solid #f5576c;
+        }
+        .details strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">🔒</div>
+        <p class="error-code">403</p>
+        <h1 class="error-title">Acceso Prohibido</h1>
+        <p class="error-message">
+            No tienes permiso para acceder a este recurso.
+        </p>
+        
+        <div class="details">
+            <strong>¿Qué pasó?</strong>
+            <p>
+                El servidor ha rechazado tu solicitud porque:
+            </p>
+            <ul style="margin-bottom: 0; padding-left: 20px;">
+                <li>Tu usuario no tiene permisos para esta acción</li>
+                <li>El rol actual no permite acceder a este recurso</li>
+                <li>Debes estar autenticado para continuar</li>
+                <li>Solo administradores pueden acceder aquí</li>
+            </ul>
+        </div>
+
+        <div class="details">
+            <strong>¿Qué puedes hacer?</strong>
+            <ul style="margin-bottom: 0; padding-left: 20px;">
+                <li>Verifica que estés conectado con la cuenta correcta</li>
+                <li>Contacta al administrador para solicitar permisos</li>
+                <li>Intenta acceder a otro recurso permitido</li>
+                <li>Vuelve a la página anterior</li>
+            </ul>
+        </div>
+
+        <a href="/" class="btn btn-back btn-lg" style="color: white; text-decoration: none;">
+            ← Volver al Inicio
+        </a>
+    </div>
+</body>
+</html>

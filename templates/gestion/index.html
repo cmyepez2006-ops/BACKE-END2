@@ -1,0 +1,118 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Inicio - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">
+    <i class="bi bi-speedometer2"></i> Dashboard
+</h1>
+
+<!-- Estadísticas -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stats-card">
+            <i class="bi bi-people" style="font-size: 2rem; color: #3498db;"></i>
+            <h3>{{ total_clientes }}</h3>
+            <p>Clientes Activos</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card">
+            <i class="bi bi-box" style="font-size: 2rem; color: #27ae60;"></i>
+            <h3>{{ total_productos }}</h3>
+            <p>Productos</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card">
+            <i class="bi bi-cart" style="font-size: 2rem; color: #f39c12;"></i>
+            <h3>{{ total_ordenes }}</h3>
+            <p>Órdenes Totales</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card">
+            <i class="bi bi-exclamation-circle" style="font-size: 2rem; color: #e74c3c;"></i>
+            <h3>{{ ordenes_pendientes }}</h3>
+            <p>Órdenes Pendientes</p>
+        </div>
+    </div>
+</div>
+
+<!-- Secciones de Acceso Rápido -->
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="bi bi-people"></i> Clientes
+            </div>
+            <div class="card-body">
+                <p>Gestiona la información de tus clientes</p>
+                <div class="btn-group" role="group" style="width: 100%;">
+                    <a href="{% url 'listar_clientes' %}" class="btn btn-outline-primary btn-sm">Ver</a>
+                    <a href="{% url 'crear_cliente' %}" class="btn btn-primary btn-sm">Nuevo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="bi bi-box"></i> Productos
+            </div>
+            <div class="card-body">
+                <p>Administra tu catálogo de productos</p>
+                <div class="btn-group" role="group" style="width: 100%;">
+                    <a href="{% url 'listar_productos' %}" class="btn btn-outline-primary btn-sm">Ver</a>
+                    <a href="{% url 'crear_producto' %}" class="btn btn-primary btn-sm">Nuevo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="bi bi-cart"></i> Órdenes
+            </div>
+            <div class="card-body">
+                <p>Registra y controla tus órdenes de compra</p>
+                <div class="btn-group" role="group" style="width: 100%;">
+                    <a href="{% url 'listar_ordenes' %}" class="btn btn-outline-primary btn-sm">Ver</a>
+                    <a href="{% url 'crear_orden' %}" class="btn btn-primary btn-sm">Nueva</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Información del Sistema -->
+<div class="row mt-5">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-info-circle"></i> Acerca del Sistema
+            </div>
+            <div class="card-body">
+                <h5>Sistema de Gestión Empresarial</h5>
+                <p>Versión 1.0 - Año 2024</p>
+                <p class="text-muted">
+                    Este sistema proporciona herramientas completas para la gestión de clientes, 
+                    productos y órdenes. Incluye integración con API REST, mensajería mediante Kafka 
+                    y funcionalidades avanzadas de seguridad.
+                </p>
+                <hr>
+                <p class="small text-muted">
+                    <strong>Recursos disponibles:</strong>
+                    <br>
+                    • <a href="/api/" target="_blank">API REST</a>
+                    • <a href="/api/docs/swagger/" target="_blank">Documentación API (Swagger)</a>
+                    • <a href="/api/docs/redoc/" target="_blank">Documentación API (ReDoc)</a>
+                    • <a href="/admin/" target="_blank">Panel de Administración</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

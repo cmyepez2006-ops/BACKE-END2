@@ -1,0 +1,77 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Productos - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-box"></i> Productos</h1>
+    <a href="{% url 'crear_producto' %}" class="btn btn-primary">
+        <i class="bi bi-plus"></i> Nuevo Producto
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="buscar" class="form-control" placeholder="Buscar..." value="{{ buscar }}">
+            </div>
+            <div class="col-md-4">
+                <select name="estado" class="form-select">
+                    <option value="">Todos los estados</option>
+                    <option value="disponible" {% if estado == 'disponible' %}selected{% endif %}>Disponible</option>
+                    <option value="agotado" {% if estado == 'agotado' %}selected{% endif %}>Agotado</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-outline-primary w-100">Buscar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if productos %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td><code>{{ producto.codigo }}</code></td>
+                    <td>{{ producto.nombre }}</td>
+                    <td>${{ producto.precio|floatformat:2 }}</td>
+                    <td>{{ producto.stock }}</td>
+                    <td><span class="badge bg-info">{{ producto.get_estado_display }}</span></td>
+                    <td>
+                        <a href="{% url 'detalle_producto' producto.pk %}" class="btn btn-sm btn-info">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{% url 'editar_producto' producto.pk %}" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'eliminar_producto' producto.pk %}" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    No hay productos registrados. <a href="{% url 'crear_producto' %}" class="alert-link">Crear uno</a>
+</div>
+{% endif %}
+{% endblock %}

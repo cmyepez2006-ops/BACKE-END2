@@ -1,0 +1,25 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Eliminar Producto - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-exclamation-triangle"></i> Confirmar Eliminación
+            </div>
+            <div class="card-body">
+                <p>¿Eliminar producto <strong>{{ producto.nombre }}</strong>?</p>
+            </div>
+            <div class="card-footer">
+                <form method="post" class="d-flex gap-2 justify-content-end">
+                    {% csrf_token %}
+                    <a href="{% url 'listar_productos' %}" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

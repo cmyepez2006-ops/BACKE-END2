@@ -1,0 +1,68 @@
+{% extends "gestion/base.html" %}
+
+{% block title %}Crear Cliente - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-person-plus"></i> Crear Nuevo Cliente</h1>
+    <a href="{% url 'listar_clientes' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Volver
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                Información del Cliente
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        {% for field in form %}
+                            {% if field.name == 'cedula_ruc' or field.name == 'codigo_postal' %}
+                                <div class="col-md-6">
+                            {% elif field.name == 'tipo' %}
+                                <div class="col-md-6">
+                            {% elif field.name == 'direccion' %}
+                                <div class="col-12">
+                            {% elif field.name == 'activo' %}
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        {{ field }}
+                                        <label class="form-check-label" for="{{ field.id_for_label }}">
+                                            {{ field.label }}
+                                        </label>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="col-md-6">
+                            {% endif %}
+                                {% if field.name != 'activo' %}
+                                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                    {% if field.errors %}
+                                        {{ field }}
+                                        <div class="invalid-feedback d-block">
+                                            {{ field.errors|join:', ' }}
+                                        </div>
+                                    {% else %}
+                                        {{ field }}
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <hr>
+                    <div class="text-end">
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check"></i> Crear Cliente
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
